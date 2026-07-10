@@ -71,7 +71,7 @@ cp .env.example .env
 | `ICLOUD_CALENDAR_URL` | Pin a specific calendar URL if calendar discovery is not desired. |
 | `S3_REGION` | Usually inferred from the endpoint (`fsn1`, `nbg1`, `hel1`). Set explicitly for non-standard endpoints. |
 | `S3_BUCKET` | Required if the access key cannot list exactly one bucket. When set, this exact bucket is used for all knowledge/memory reads and writes. |
-| `KNOWLEDGE_PREFIX` | Prefix inside the bucket, for example `guenberto/knowledge`. |
+| `S3_KNOWLEDGE_PREFIX` | Prefix inside the bucket, for example `guenberto/knowledge`. |
 | `ALLOW_PERSONAL_MEMORY_FALLBACK` | Local/dev-only fallback for unauthenticated sessions. Do not enable in production. |
 
 ## Run locally
@@ -178,7 +178,7 @@ npx vercel env add S3_ACCESS_KEY_ID production
 npx vercel env add S3_SECRET_ACCESS_KEY production
 ```
 
-Also add any optional variables you use, such as `S3_BUCKET`, `KNOWLEDGE_PREFIX`, `ICLOUD_CALENDAR_NAME`, and `ICLOUD_CALENDAR_TIMEZONE`.
+Also add any optional variables you use, such as `S3_BUCKET`, `S3_KNOWLEDGE_PREFIX`, `ICLOUD_CALENDAR_NAME`, and `ICLOUD_CALENDAR_TIMEZONE`.
 
 For model access, configure Vercel AI Gateway for the project or add `AI_GATEWAY_API_KEY` as a Vercel environment variable.
 

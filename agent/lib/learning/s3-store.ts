@@ -130,7 +130,7 @@ async function resolveConfig(): Promise<S3Config> {
   const region = explicitRegion ?? inferredRegion ?? DEFAULT_S3_COMPAT_REGION;
   const accessKeyId = requiredEnv("S3_ACCESS_KEY_ID");
   const secretAccessKey = requiredEnv("S3_SECRET_ACCESS_KEY");
-  const prefix = normalizePrefix(process.env.KNOWLEDGE_PREFIX ?? "");
+  const prefix = normalizePrefix(process.env.S3_KNOWLEDGE_PREFIX ?? "");
 
   const baseConfig = { endpoint, endpointHost: host, region, accessKeyId, secretAccessKey, prefix };
   const explicitBucket = optionalTrimmedEnv("S3_BUCKET");
