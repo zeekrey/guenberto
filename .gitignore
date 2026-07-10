@@ -1,5 +1,6 @@
 node_modules
 .env*
+!.env.example
 .eve
 .vercel
 .workflow-data
@@ -9,3 +10,7 @@ node_modules
 dist
 .DS_Store
 *.tsbuildinfo
+.telegram-debug.log
+.eve-dev.log
+.eve-dev.pid
+.env*.local
