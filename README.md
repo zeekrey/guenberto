@@ -71,8 +71,20 @@ cp .env.example .env
 | `ICLOUD_CALENDAR_URL` | Pin a specific calendar URL if calendar discovery is not desired. |
 | `S3_REGION` | Usually inferred from the endpoint (`fsn1`, `nbg1`, `hel1`). Set explicitly for non-standard endpoints. |
 | `S3_BUCKET` | Required if the access key cannot list exactly one bucket. When set, this exact bucket is used for all knowledge/memory reads and writes. |
-| `S3_KNOWLEDGE_PREFIX` | Prefix inside the bucket, for example `guenberto/knowledge`. |
+| `S3_KNOWLEDGE_PREFIX` | Prefix inside the bucket, for example `prod`. Memory objects are stored below `<S3_KNOWLEDGE_PREFIX>/memory/`. |
 | `ALLOW_PERSONAL_MEMORY_FALLBACK` | Local/dev-only fallback for unauthenticated sessions. Do not enable in production. |
+
+### S3 storage layout
+
+With `S3_KNOWLEDGE_PREFIX=prod`, long-term memory is stored and read from:
+
+```text
+prod/memory/cards/<memory-id>.md
+prod/memory/index.md
+prod/memory/log.md
+```
+
+Knowledge wiki objects continue to use their own S3-backed knowledge layout.
 
 ## Run locally
 
@@ -242,10 +254,11 @@ Telegram check:
 - [ ] `npm run telegram:webhook:info` shows the expected URL and no recent webhook errors.
 - [ ] A private Telegram message reaches the agent and receives a response.
 - [ ] iCloud calendar reads work with the app-specific password.
-- [ ] S3-compatible storage smoke test passes if the knowledge store is enabled:
+- [ ] S3-compatible storage smoke tests pass if the knowledge store is enabled:
 
   ```bash
   npm run learning:s3:smoke
+  npm run learning:memory:smoke
   ```
 
 ## Useful scripts
@@ -259,6 +272,7 @@ Telegram check:
 | `npm run telegram:webhook:set` | Register the Telegram webhook using `.env`. |
 | `npm run telegram:webhook:info` | Print Telegram webhook status. |
 | `npm run learning:s3:smoke` | Smoke-test the S3-backed knowledge store. |
+| `npm run learning:memory:smoke` | Smoke-test memory helper behavior and the fixed `memory/` object path. |
 | `npm run learning:wiki:smoke` | Smoke-test wiki helper behavior. |
 
 ## Project structure

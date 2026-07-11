@@ -4,9 +4,12 @@ import { knowledgeStore } from "./s3-store.js";
 import type { KnowledgeStore } from "./store.js";
 import type { MemoryCandidate, MemoryRecord, MemoryScope, MemorySearchResult } from "./types.js";
 
-const CARDS_DIR = "memories/cards";
-const INDEX_FILE = "memories/index.md";
-const LOG_FILE = "memories/log.md";
+// Memory is intentionally single-user for this app. S3KnowledgeStore prepends
+// S3_KNOWLEDGE_PREFIX, so these keys resolve to <S3_KNOWLEDGE_PREFIX>/memory/...
+const MEMORY_DIR = "memory";
+const CARDS_DIR = `${MEMORY_DIR}/cards`;
+const INDEX_FILE = `${MEMORY_DIR}/index.md`;
+const LOG_FILE = `${MEMORY_DIR}/log.md`;
 const MAX_CARD_BYTES = 16_000;
 const MAX_INDEX_MEMORIES = 200;
 const MAX_CARD_SCAN = 1_000;
@@ -22,20 +25,16 @@ interface CardMetadata {
   readonly archivedAt?: string;
 }
 
-function scopePrefix(scope: MemoryScope): string {
-  return `users/${scope.userScope}`;
+function cardKey(_scope: MemoryScope, id: string): string {
+  return `${CARDS_DIR}/${id}.md`;
 }
 
-function cardKey(scope: MemoryScope, id: string): string {
-  return `${scopePrefix(scope)}/${CARDS_DIR}/${id}.md`;
+function indexKey(_scope: MemoryScope): string {
+  return INDEX_FILE;
 }
 
-function indexKey(scope: MemoryScope): string {
-  return `${scopePrefix(scope)}/${INDEX_FILE}`;
-}
-
-function logKey(scope: MemoryScope): string {
-  return `${scopePrefix(scope)}/${LOG_FILE}`;
+function logKey(_scope: MemoryScope): string {
+  return LOG_FILE;
 }
 
 function nowIso(): string {
@@ -162,7 +161,7 @@ export async function listMemoryCards(
 ): Promise<MemoryRecord[]> {
   const requestedLimit = Math.max(options.limit ?? 100, 1);
   const scanLimit = Math.min(Math.max(requestedLimit * 5, 200), MAX_CARD_SCAN);
-  const objects = await store.list(`${scopePrefix(scope)}/${CARDS_DIR}/`, scanLimit);
+  const objects = await store.list(`${CARDS_DIR}/`, scanLimit);
   const memories: MemoryRecord[] = [];
 
   for (const object of objects.filter((entry) => entry.key.endsWith(".md"))) {
