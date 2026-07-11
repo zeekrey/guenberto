@@ -52,3 +52,56 @@ export interface MemoryListOptions {
 export interface MemorySearchOptions extends MemoryListOptions {
   readonly query: string;
 }
+
+export type TodoStatus = "open" | "in_progress" | "blocked" | "done";
+
+export type TodoPriority = "low" | "normal" | "high" | "urgent";
+
+export interface TodoCandidate {
+  readonly title: string;
+  readonly notes?: string;
+  readonly tags?: readonly string[];
+  readonly dueDate?: string;
+  readonly project?: string;
+  readonly source?: string;
+  readonly status?: TodoStatus;
+  readonly priority?: TodoPriority;
+}
+
+export interface TodoRecord extends TodoCandidate {
+  readonly id: string;
+  readonly title: string;
+  readonly notes: string;
+  readonly tags: readonly string[];
+  readonly status: TodoStatus;
+  readonly priority: TodoPriority;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+  readonly completedAt?: string;
+  readonly contentSha256: string;
+}
+
+export interface TodoUpdatePatch {
+  readonly title?: string;
+  readonly notes?: string;
+  readonly tags?: readonly string[];
+  readonly dueDate?: string | null;
+  readonly project?: string | null;
+  readonly source?: string | null;
+  readonly status?: TodoStatus;
+  readonly priority?: TodoPriority;
+}
+
+export interface TodoListOptions {
+  readonly limit?: number;
+  readonly statuses?: readonly TodoStatus[];
+  readonly tag?: string;
+  readonly project?: string;
+  readonly includeDone?: boolean;
+}
+
+export interface TodoSearchResult {
+  readonly todo: TodoRecord;
+  readonly score: number;
+  readonly matchedTerms: readonly string[];
+}
